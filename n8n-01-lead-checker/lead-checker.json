@@ -1,0 +1,183 @@
+{
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        -16
+      ],
+      "id": "d4244876-be02-4118-86af-c047a09d42d5",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "72a137d3-49f5-4f19-bc18-ad466d899a98",
+              "name": "name",
+              "value": "Johanna schmidt",
+              "type": "string"
+            },
+            {
+              "id": "078a2f6f-513b-4644-bbbf-2b3b7b47cf47",
+              "name": "company",
+              "value": "Bäckerei Müller",
+              "type": "string"
+            },
+            {
+              "id": "a709b95c-73b3-41bf-9f96-b6b2b3ba3e22",
+              "name": "budget",
+              "value": "500",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        16,
+        0
+      ],
+      "id": "3183cf20-7dfd-4598-b347-2338f77ffa1c",
+      "name": "New Lead"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "008ddb54-0ebe-43f5-a9c5-c39a17a016eb",
+              "leftValue": "={{ $json.budget }}",
+              "rightValue": 1000,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        160
+      ],
+      "id": "97281349-2960-4f8f-abbe-579402fc25c5",
+      "name": "Budget > 1000?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2bdd030e-4ab9-44f9-9477-62395e9b5574",
+              "name": "status",
+              "value": "Cold Lead",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        272,
+        400
+      ],
+      "id": "0bb21070-366f-4331-8097-b97777a231ff",
+      "name": "Cold Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4583167c-7d82-437f-9c51-a7866f261ce2",
+              "name": "status",
+              "value": "Hot Lead",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        -96
+      ],
+      "id": "161d95a1-fa29-45df-a53e-903c36fe627b",
+      "name": "Hot Lead"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "New Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Lead": {
+      "main": [
+        [
+          {
+            "node": "Budget > 1000?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Budget > 1000?": {
+      "main": [
+        [
+          {
+            "node": "Hot Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cold Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot Lead": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "84e7a360f720db1907495927c348b62d9a47c9a64bbbb947141e53e47d96e3b6"
+  }
+}
