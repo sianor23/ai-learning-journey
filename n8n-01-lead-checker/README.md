@@ -16,6 +16,11 @@ My first AI workflow in [n8n](https://n8n.io). An AI sales assistant qualifies e
 | v2 | Google Gemini + structured output; system message + few-shot examples; the AI decision picks the branch |
 | **v3** | Every lead is saved to Google Sheets (Date, Name, Company, Budget, Status, Reason, Next step) |
 
+## The CRM sheet (v3)
+Every run adds one row, written by the workflow:
+
+![Google Sheets CRM filled by the workflow](crm-sheet.png)
+
 ## How it works
 1. **New Lead** (`Edit Fields`): test data with `name`, `company` and `budget`
 2. **Basic LLM Chain** + **Google Gemini**, with two messages:
