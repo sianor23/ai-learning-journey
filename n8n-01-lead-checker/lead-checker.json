@@ -24,13 +24,13 @@
             {
               "id": "078a2f6f-513b-4644-bbbf-2b3b7b47cf47",
               "name": "company",
-              "value": "Mercedes-Benz ",
+              "value": "First kernel",
               "type": "string"
             },
             {
               "id": "a709b95c-73b3-41bf-9f96-b6b2b3ba3e22",
               "name": "budget",
-              "value": "3000",
+              "value": "98000",
               "type": "string"
             }
           ]
@@ -182,6 +182,120 @@
       ],
       "id": "eb32cc7a-ba58-4737-8d01-8ba26ea438dd",
       "name": "AI says Hot?"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Lead Checker CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "={{ $json.output.status }}",
+            "Reason": "={{ $json.output.reason }}",
+            "Next step": "={{ $json.output.next_step }}",
+            "Date": "={{ $now.toFormat('dd.MM.yyyy HH:mm') }}",
+            "Name": "={{ $('New Lead').item.json.name }}",
+            "Company": "={{ $('New Lead').item.json.company }}",
+            "Budget": "={{ $('New Lead').item.json.budget }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reason",
+              "displayName": "Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next step",
+              "displayName": "Next step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -288,
+        528
+      ],
+      "id": "c15b0388-b37f-4798-9f3d-38252b8bd618",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nKOWKv0dZz4dmjC5",
+          "name": "Google Sheets account"
+        }
+      }
     }
   ],
   "connections": {
@@ -217,6 +331,11 @@
         [
           {
             "node": "AI says Hot?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet",
             "type": "main",
             "index": 0
           }

@@ -1,12 +1,20 @@
 # 🎯 Lead Checker (n8n + Google Gemini)
 
-My first AI workflow in [n8n](https://n8n.io). An AI sales assistant qualifies each lead as **Hot** or **Cold**, explains why, and suggests the next step for the sales team. The workflow then sends the lead down the matching branch.
+My first AI workflow in [n8n](https://n8n.io). An AI sales assistant qualifies each lead as **Hot** or **Cold**, explains why, and suggests the next step for the sales team. Every result is saved to **Google Sheets** (a simple CRM), and the workflow sends the lead down the matching branch.
 
 ```
-[Trigger] → [New Lead] → [Basic LLM Chain] → [AI says Hot?] ─true──→ [Hot Lead]
-                           │          │                     └false─→ [Cold Lead]
+                                            ┌→ [AI says Hot?] ─true──→ [Hot Lead]
+[Trigger] → [New Lead] → [Basic LLM Chain] ─┤                 └false─→ [Cold Lead]
+                           │          │     └→ [Google Sheets: append row]  (CRM)
                     [Gemini Model] [Structured Output Parser]
 ```
+
+## Versions
+| Version | What changed |
+|---|---|
+| v1 | Fixed rule: `If budget > 1000` |
+| v2 | Google Gemini + structured output; system message + few-shot examples; the AI decision picks the branch |
+| **v3** | Every lead is saved to Google Sheets (Date, Name, Company, Budget, Status, Reason, Next step) |
 
 ## How it works
 1. **New Lead** (`Edit Fields`): test data with `name`, `company` and `budget`
@@ -18,6 +26,11 @@ My first AI workflow in [n8n](https://n8n.io). An AI sales assistant qualifies e
    { "status": "Hot Lead", "reason": "...", "next_step": "..." }
    ```
 4. **AI says Hot?** (`If`): checks `{{ $json.output.status }}`, so the AI's decision picks the branch
+5. **Google Sheets – Append row** (runs in parallel with step 4): writes one row per lead
+   - The AI fields come from the previous node: `{{ $json.output.status }}`
+   - The lead data comes from an earlier node: `{{ $('New Lead').item.json.company }}`
+   - Timestamp: `{{ $now.toFormat('dd.MM.yyyy HH:mm') }}`
+   - Google access uses OAuth2: a Google Cloud project, the Sheets + Drive APIs, a consent screen with test users, and a Web client with the n8n redirect URI
 
 ## Evaluation
 I tested the same prompt with different leads. Business rule: minimum deal size is 1000 EUR.
@@ -50,6 +63,8 @@ I moved the role and rules into a **system message**, added two examples (Siemen
 - Self-hosting n8n with Docker
 - **Prompt engineering:** without business rules, the AI rated *Siemens AG* with 800 EUR as **Hot**. With the rules written into the prompt, it rated it **Cold**.
 - **Structured output** with an output parser, so later nodes can use single fields
+- **Google OAuth2** for a self-hosted n8n: Google Cloud project, APIs, consent screen, client ID/secret, rotating a leaked secret
+- One output can feed **several nodes in parallel**; `$('Node name')` reads data from an earlier node
 - **Debugging:**
   - an accidental loop
   - an empty `If` condition
@@ -60,13 +75,15 @@ I moved the role and rules into a **system message**, added two examples (Siemen
 ## How to use
 1. In n8n, create a new workflow.
 2. Copy the content of [`lead-checker.json`](lead-checker.json) and paste it onto the canvas (Ctrl+V).
-3. Add your own Google Gemini API credential, then click **Execute workflow**.
+3. Add your own credentials (Google Gemini API, Google Sheets OAuth2).
+4. In the **Append row in sheet** node, pick your own sheet. It needs the columns `Date, Name, Company, Budget, Status, Reason, Next step`.
+5. Click **Execute workflow**.
 
-> No API keys are stored in this repository.
+> No API keys, OAuth secrets or sheet IDs are stored in this repository.
 
 ## Next steps
 - [x] Structured output (separate `status`, `reason` and `next_step` fields)
 - [x] Let the AI decision choose the branch
 - [x] Improve the prompt so the AI reliably mentions large enterprises (system message, examples)
-- [ ] Save the results to Google Sheets, as a simple CRM
+- [x] Save the results to Google Sheets, as a simple CRM
 - [ ] Read leads from a real form or email instead of test data

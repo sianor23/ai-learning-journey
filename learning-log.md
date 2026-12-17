@@ -17,7 +17,11 @@ What I learn each day on my way to working in AI automation. Newest entries are 
 - Learned **few-shot prompting**: showing 2–3 example answers works better than rules alone
 - Moved the rules into a system message and added 2 examples. Re-tested BMW / 200, Kiosk / 5000 and Mercedes-Benz / 3000: **3 / 3 correct**, including a case the examples didn't cover
 - Saw a few-shot side effect: the AI sometimes copies an example's sentence word for word
-- **Next:** save results to Google Sheets, as a simple CRM
+- **Lead Checker v3:** every lead is saved to Google Sheets (a simple CRM)
+  - Set up Google OAuth2 for self-hosted n8n: turned on 2-step verification, created a Google Cloud project, enabled the Sheets + Drive APIs, set up a consent screen (External, test user) and a Web client with the redirect URI `http://localhost:5678/rest/oauth2-credential/callback`
+  - Security lesson: a client secret showed up in a screenshot, so I rotated it (added a new secret, then disabled and deleted the old one)
+  - One node output can feed two nodes in parallel (If + Google Sheets). `$('New Lead').item.json.x` reads data from an earlier node
+- **Next:** a real trigger (form) instead of test data
 
 ## 2026-12-16
 - Built my first n8n workflow, [Lead Checker](n8n-01-lead-checker/): Trigger → Edit Fields → If → Hot / Cold Lead
