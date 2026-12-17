@@ -12,5 +12,11 @@ My hands-on projects while working through Microsoft's [AI-For-Beginners](https:
 | 04 | Gradient Descent (mini project) | [Berlin rent predictor](04-gradient-descent/Rent_Berlin.ipynb) | Converged to ~15.2 €/m²; diverged with large learning rate | ✅ |
 | 04 | Multi-layered networks | — | — | ⏳ |
 
+## 🤖 AI Automation (n8n)
+
+| # | Project | What it does | Status |
+|---|---|---|---|
+| 01 | [Lead Checker](n8n-01-lead-checker/) | Qualifies sales leads as Hot or Cold, with an `If` rule and with Google Gemini | ✅ |
+
 ## 🛠️ Tools
-Python · NumPy · scikit-learn · TensorFlow/Keras · Matplotlib · Google Colab
+Python · NumPy · scikit-learn · TensorFlow/Keras · Matplotlib · Google Colab · n8n · Docker · Google Gemini API
