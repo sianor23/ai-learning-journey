@@ -5,8 +5,8 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -256,
-        -16
+        -832,
+        -32
       ],
       "id": "d4244876-be02-4118-86af-c047a09d42d5",
       "name": "When clicking ‘Execute workflow’"
@@ -24,13 +24,13 @@
             {
               "id": "078a2f6f-513b-4644-bbbf-2b3b7b47cf47",
               "name": "company",
-              "value": "Bäckerei Müller",
+              "value": "Startup GmbH",
               "type": "string"
             },
             {
               "id": "a709b95c-73b3-41bf-9f96-b6b2b3ba3e22",
               "name": "budget",
-              "value": "500",
+              "value": "1500",
               "type": "string"
             }
           ]
@@ -40,45 +40,11 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        16,
-        0
+        -592,
+        -32
       ],
       "id": "3183cf20-7dfd-4598-b347-2338f77ffa1c",
       "name": "New Lead"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 4
-          },
-          "conditions": [
-            {
-              "id": "008ddb54-0ebe-43f5-a9c5-c39a17a016eb",
-              "leftValue": "={{ $json.budget }}",
-              "rightValue": 1000,
-              "operator": {
-                "type": "number",
-                "operation": "gt"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "looseTypeValidation": true,
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.4,
-      "position": [
-        224,
-        160
-      ],
-      "id": "97281349-2960-4f8f-abbe-579402fc25c5",
-      "name": "Budget > 1000?"
     },
     {
       "parameters": {
@@ -98,8 +64,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        272,
-        400
+        48,
+        208
       ],
       "id": "0bb21070-366f-4331-8097-b97777a231ff",
       "name": "Cold Fields"
@@ -122,11 +88,96 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        240,
-        -96
+        -304,
+        -192
       ],
       "id": "161d95a1-fa29-45df-a53e-903c36fe627b",
       "name": "Hot Lead"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a sales assistant. Analyze this lead:  Name: {{ $json.name }} Company: {{ $json.company }} Budget: {{ $json.budget }} EUR  Is this a Hot Lead or a Cold Lead?  Answer in this format: Status: Hot Lead or Cold Lead Reason: one short sentence Next step: one short action for the sales team\n\nRules of our company:\n- Our minimum deal size is 1000 EUR.\n- If budget is below 1000 EUR, it is a Cold Lead, even for big companies.\n- But if the company is a large enterprise, mention it in the Reason.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -720,
+        192
+      ],
+      "id": "01ab4785-4007-447e-b83d-b40ad768b282",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -720,
+        592
+      ],
+      "id": "84f5cc4c-65aa-4965-939e-201d56912309",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "SaiOkUwFQKCrscHH",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"status\": \"Hot Lead\",\n  \"reason\": \"one short sentence\",\n  \"next_step\": \"one short action\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -576,
+        592
+      ],
+      "id": "8d89560c-dbbf-401e-8919-c93215163cbe",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1414126b-54b6-4b15-b864-eb4b11d73bd3",
+              "leftValue": "={{ $json.output.status }}",
+              "rightValue": "Hot Lead",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -256,
+        192
+      ],
+      "id": "eb32cc7a-ba58-4737-8d01-8ba26ea438dd",
+      "name": "AI says Hot?"
     }
   ],
   "connections": {
@@ -145,14 +196,52 @@
       "main": [
         [
           {
-            "node": "Budget > 1000?",
+            "node": "Basic LLM Chain",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Budget > 1000?": {
+    "Hot Lead": {
+      "main": [
+        []
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "AI says Hot?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI says Hot?": {
       "main": [
         [
           {
@@ -169,15 +258,11 @@
           }
         ]
       ]
-    },
-    "Hot Lead": {
-      "main": [
-        []
-      ]
     }
   },
   "pinData": {},
   "meta": {
+    "templateCredsSetupCompleted": true,
     "instanceId": "84e7a360f720db1907495927c348b62d9a47c9a64bbbb947141e53e47d96e3b6"
   }
 }

@@ -16,7 +16,7 @@ My hands-on projects while working through Microsoft's [AI-For-Beginners](https:
 
 | # | Project | What it does | Status |
 |---|---|---|---|
-| 01 | [Lead Checker](n8n-01-lead-checker/) | Qualifies sales leads as Hot or Cold, with an `If` rule and with Google Gemini | ✅ |
+| 01 | [Lead Checker](n8n-01-lead-checker/) | AI sales assistant (Google Gemini) qualifies leads as Hot or Cold with a reason and next step; structured output picks the branch; tested with 4 leads | ✅ |
 
 ## 📓 Learning Log
 What I learn each day: [learning-log.md](learning-log.md)

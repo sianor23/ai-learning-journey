@@ -9,7 +9,11 @@ What I learn each day on my way to working in AI automation. Newest entries are 
 - Learned how the GitHub contribution graph works and why recruiters look at it: steady commits show I am actively learning
 - Advice from an AI engineer friend: one repository per project, commit after every step, and pick a small beginner project for each topic (e.g. RAG)
 - Wrote a README for the Lead Checker project
-- **Next:** structured output in n8n (separate `status`, `reason` and `next_step` fields)
+- Added a **Structured Output Parser**, so the AI now returns separate `status`, `reason` and `next_step` fields
+- Replaced the fixed `If budget > 1000` rule with `If {{ $json.output.status }} == "Hot Lead"`, so the AI's decision picks the branch
+- Ran an evaluation with 4 leads (Siemens, Kiosk, BMW, Startup). The status was correct every time, but the "mention large enterprises" rule was skipped for BMW
+- Debugging: `[undefined]` in the prompt preview means the field name doesn't match (an invisible space). Also, after I deleted a node, n8n connected New Lead straight to Hot Lead, so both branches ran
+- **Next:** better prompt (system message and examples), then save results to Google Sheets
 
 ## 2026-12-16
 - Built my first n8n workflow, [Lead Checker](n8n-01-lead-checker/): Trigger → Edit Fields → If → Hot / Cold Lead
