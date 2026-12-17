@@ -24,13 +24,13 @@
             {
               "id": "078a2f6f-513b-4644-bbbf-2b3b7b47cf47",
               "name": "company",
-              "value": "Startup GmbH",
+              "value": "Mercedes-Benz ",
               "type": "string"
             },
             {
               "id": "a709b95c-73b3-41bf-9f96-b6b2b3ba3e22",
               "name": "budget",
-              "value": "1500",
+              "value": "3000",
               "type": "string"
             }
           ]
@@ -97,10 +97,14 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=You are a sales assistant. Analyze this lead:  Name: {{ $json.name }} Company: {{ $json.company }} Budget: {{ $json.budget }} EUR  Is this a Hot Lead or a Cold Lead?  Answer in this format: Status: Hot Lead or Cold Lead Reason: one short sentence Next step: one short action for the sales team\n\nRules of our company:\n- Our minimum deal size is 1000 EUR.\n- If budget is below 1000 EUR, it is a Cold Lead, even for big companies.\n- But if the company is a large enterprise, mention it in the Reason.",
+        "text": "=Analyze this lead:\nName: {{ $json.name }}\nCompany: {{ $json.company }}\nBudget: {{ $json.budget }} EUR",
         "hasOutputParser": true,
         "messages": {
-          "messageValues": []
+          "messageValues": [
+            {
+              "message": "You are a sales assistant for a B2B company. You qualify leads as \"Hot Lead\" or \"Cold Lead\".  Rules: 1. Our minimum deal size is 1000 EUR. 2. If the budget is below 1000 EUR, the lead is a Cold Lead, even for big companies. 3. If the company is a large, well-known enterprise, ALWAYS start the reason with \"Large enterprise:\".  Examples: - Company: Siemens AG, Budget: 800 EUR   status: Cold Lead   reason: Large enterprise: budget is below our 1000 EUR minimum, but worth nurturing. - Company: Bäckerei Müller, Budget: 2000 EUR   status: Hot Lead   reason: Budget is above our 1000 EUR minimum."
+            }
+          ]
         },
         "batching": {}
       },

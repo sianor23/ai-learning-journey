@@ -10,7 +10,9 @@ My first AI workflow in [n8n](https://n8n.io). An AI sales assistant qualifies e
 
 ## How it works
 1. **New Lead** (`Edit Fields`): test data with `name`, `company` and `budget`
-2. **Basic LLM Chain** + **Google Gemini**: the prompt holds the lead data (`{{ $json.budget }}` …) and our business rules
+2. **Basic LLM Chain** + **Google Gemini**, with two messages:
+   - **System message:** the AI's role, our business rules and two examples (few-shot)
+   - **User message:** only the lead data (`{{ $json.name }}`, `{{ $json.company }}`, `{{ $json.budget }}`)
 3. **Structured Output Parser**: makes the AI answer with clean fields instead of free text:
    ```json
    { "status": "Hot Lead", "reason": "...", "next_step": "..." }
@@ -27,10 +29,21 @@ I tested the same prompt with different leads. Business rule: minimum deal size 
 | BMW Group | 200 | Cold | Cold | ⚠️ Did **not** mention it is a large enterprise (rule 3 skipped) |
 | Startup GmbH | 1500 | Hot | Hot | ✅ |
 
-**Findings**
+**Findings (v1: everything in one user prompt)**
 - The AI followed the main rule (status) in all 4 tests.
 - A softer rule ("mention large enterprises") was followed only some of the time. You can't trust a single test run.
 - Compared with a plain `If` rule, the AI adds a **reason** and a **next step**, so the sales team knows what to do.
+
+### v2: system message + few-shot examples
+I moved the role and rules into a **system message**, added two examples (Siemens / 800 → Cold, Bäckerei Müller / 2000 → Hot), and told the AI to start the reason with `"Large enterprise:"` for big companies.
+
+| Company | Budget | AI status | "Large enterprise:" | Result |
+|---|---|---|---|---|
+| BMW Group | 200 | Cold | yes | ✅ fixed (v1 missed it) |
+| Kiosk am Bahnhof | 5000 | Hot | no | ✅ |
+| Mercedes-Benz | 3000 | Hot | yes | ✅ case not covered by the examples, so the AI generalized the pattern |
+
+**3 / 3 correct.** One side effect: for cases close to an example, the AI copied the example's reason word for word. More varied examples would make the answers less repetitive.
 
 ## What I learned
 - n8n basics: workflows, triggers, nodes, items, `Edit Fields`, `If`, expressions, credentials
@@ -54,6 +67,6 @@ I tested the same prompt with different leads. Business rule: minimum deal size 
 ## Next steps
 - [x] Structured output (separate `status`, `reason` and `next_step` fields)
 - [x] Let the AI decision choose the branch
-- [ ] Improve the prompt so the AI reliably mentions large enterprises (system message, examples)
+- [x] Improve the prompt so the AI reliably mentions large enterprises (system message, examples)
 - [ ] Save the results to Google Sheets, as a simple CRM
 - [ ] Read leads from a real form or email instead of test data

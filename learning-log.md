@@ -13,7 +13,11 @@ What I learn each day on my way to working in AI automation. Newest entries are 
 - Replaced the fixed `If budget > 1000` rule with `If {{ $json.output.status }} == "Hot Lead"`, so the AI's decision picks the branch
 - Ran an evaluation with 4 leads (Siemens, Kiosk, BMW, Startup). The status was correct every time, but the "mention large enterprises" rule was skipped for BMW
 - Debugging: `[undefined]` in the prompt preview means the field name doesn't match (an invisible space). Also, after I deleted a node, n8n connected New Lead straight to Hot Lead, so both branches ran
-- **Next:** better prompt (system message and examples), then save results to Google Sheets
+- Learned **message roles** (System / User / AI). The system message holds the fixed role, rules, format and examples; the user message holds only the changing data. It also makes prompt injection harder
+- Learned **few-shot prompting**: showing 2–3 example answers works better than rules alone
+- Moved the rules into a system message and added 2 examples. Re-tested BMW / 200, Kiosk / 5000 and Mercedes-Benz / 3000: **3 / 3 correct**, including a case the examples didn't cover
+- Saw a few-shot side effect: the AI sometimes copies an example's sentence word for word
+- **Next:** save results to Google Sheets, as a simple CRM
 
 ## 2026-12-16
 - Built my first n8n workflow, [Lead Checker](n8n-01-lead-checker/): Trigger → Edit Fields → If → Hot / Cold Lead
