@@ -18,5 +18,8 @@ My hands-on projects while working through Microsoft's [AI-For-Beginners](https:
 |---|---|---|---|
 | 01 | [Lead Checker](n8n-01-lead-checker/) | Qualifies sales leads as Hot or Cold, with an `If` rule and with Google Gemini | ✅ |
 
+## 📓 Learning Log
+What I learn each day: [learning-log.md](learning-log.md)
+
 ## 🛠️ Tools
 Python · NumPy · scikit-learn · TensorFlow/Keras · Matplotlib · Google Colab · n8n · Docker · Google Gemini API
