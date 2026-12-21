@@ -1,37 +1,26 @@
 {
   "nodes": [
     {
-      "parameters": {},
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        -832,
-        -32
-      ],
-      "id": "d4244876-be02-4118-86af-c047a09d42d5",
-      "name": "When clicking ‘Execute workflow’"
-    },
-    {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "72a137d3-49f5-4f19-bc18-ad466d899a98",
+              "id": "04090a21-5281-44e8-837b-e7ab58cd0107",
               "name": "name",
-              "value": "Johanna schmidt",
+              "value": "={{ $json.Name }}",
               "type": "string"
             },
             {
-              "id": "078a2f6f-513b-4644-bbbf-2b3b7b47cf47",
+              "id": "082f68a7-9f27-4f8a-bf55-ae596f29b96b",
               "name": "company",
-              "value": "First kernel",
+              "value": "={{ $json.Company }}",
               "type": "string"
             },
             {
-              "id": "a709b95c-73b3-41bf-9f96-b6b2b3ba3e22",
+              "id": "eb5d3c7b-ebc4-456b-b4fc-2e836e5383ba",
               "name": "budget",
-              "value": "98000",
-              "type": "string"
+              "value": "={{ $json.Budget }}",
+              "type": "number"
             }
           ]
         },
@@ -112,7 +101,7 @@
       "typeVersion": 1.9,
       "position": [
         -720,
-        192
+        352
       ],
       "id": "01ab4785-4007-447e-b83d-b40ad768b282",
       "name": "Basic LLM Chain"
@@ -296,20 +285,39 @@
           "name": "Google Sheets account"
         }
       }
+    },
+    {
+      "parameters": {
+        "formTitle": "Contact our Sales Team",
+        "formDescription": "Tell us about your project",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "Company"
+            },
+            {
+              "fieldLabel": "Budget",
+              "fieldType": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -704,
+        127.2404287901991
+      ],
+      "id": "476a6786-e467-4220-8553-baf5ca29aa75",
+      "name": "On form submission",
+      "webhookId": "1da2d9ab-0015-40f7-a719-808a382aa9b8"
     }
   ],
   "connections": {
-    "When clicking ‘Execute workflow’": {
-      "main": [
-        [
-          {
-            "node": "New Lead",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "New Lead": {
       "main": [
         [
@@ -376,6 +384,17 @@
         [
           {
             "node": "Cold Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "New Lead",
             "type": "main",
             "index": 0
           }

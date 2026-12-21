@@ -1,12 +1,12 @@
 # 🎯 Lead Checker (n8n + Google Gemini)
 
-My first AI workflow in [n8n](https://n8n.io). An AI sales assistant qualifies each lead as **Hot** or **Cold**, explains why, and suggests the next step for the sales team. Every result is saved to **Google Sheets** (a simple CRM), and the workflow sends the lead down the matching branch.
+My first AI workflow in [n8n](https://n8n.io). An AI sales assistant qualifies each lead as **Hot** or **Cold**, explains why, and suggests the next step for the sales team. Leads come in through a **web form**, every result is saved to **Google Sheets** (a simple CRM), and the workflow sends the lead down the matching branch. It runs on its own: no manual clicks.
 
 ```
-                                            ┌→ [AI says Hot?] ─true──→ [Hot Lead]
-[Trigger] → [New Lead] → [Basic LLM Chain] ─┤                 └false─→ [Cold Lead]
-                           │          │     └→ [Google Sheets: append row]  (CRM)
-                    [Gemini Model] [Structured Output Parser]
+                                                         ┌→ [AI says Hot?] ─true──→ [Hot Lead]
+[Form: Name/Company/Budget] → [New Lead] → [Basic LLM Chain] ─┤                 └false─→ [Cold Lead]
+                                             │          │     └→ [Google Sheets: append row]  (CRM)
+                                      [Gemini Model] [Structured Output Parser]
 ```
 
 ## Versions
@@ -14,7 +14,8 @@ My first AI workflow in [n8n](https://n8n.io). An AI sales assistant qualifies e
 |---|---|
 | v1 | Fixed rule: `If budget > 1000` |
 | v2 | Google Gemini + structured output; system message + few-shot examples; the AI decision picks the branch |
-| **v3** | Every lead is saved to Google Sheets (Date, Name, Company, Budget, Status, Reason, Next step) |
+| v3 | Every lead is saved to Google Sheets (Date, Name, Company, Budget, Status, Reason, Next step) |
+| **v4** | **n8n Form Trigger** replaces test data; workflow **published**, so the production form URL runs it with no manual step |
 
 ## The CRM sheet (v3)
 Every run adds one row, written by the workflow:
@@ -22,16 +23,19 @@ Every run adds one row, written by the workflow:
 ![Google Sheets CRM filled by the workflow](crm-sheet.png)
 
 ## How it works
-1. **New Lead** (`Edit Fields`): test data with `name`, `company` and `budget`
-2. **Basic LLM Chain** + **Google Gemini**, with two messages:
+1. **On form submission** (`n8n Form Trigger`): a public form with Name, Company and Budget (number)
+   - Test URL (`/form-test/…`): works only while the editor is listening
+   - Production URL (`/form/…`): always on once the workflow is published
+2. **New Lead** (`Edit Fields`): **normalizes** the form data (`{{ $json.Name }}` → `name`), so the rest of the workflow doesn't depend on the input source
+3. **Basic LLM Chain** + **Google Gemini**, with two messages:
    - **System message:** the AI's role, our business rules and two examples (few-shot)
    - **User message:** only the lead data (`{{ $json.name }}`, `{{ $json.company }}`, `{{ $json.budget }}`)
-3. **Structured Output Parser**: makes the AI answer with clean fields instead of free text:
+4. **Structured Output Parser**: makes the AI answer with clean fields instead of free text:
    ```json
    { "status": "Hot Lead", "reason": "...", "next_step": "..." }
    ```
-4. **AI says Hot?** (`If`): checks `{{ $json.output.status }}`, so the AI's decision picks the branch
-5. **Google Sheets – Append row** (runs in parallel with step 4): writes one row per lead
+5. **AI says Hot?** (`If`): checks `{{ $json.output.status }}`, so the AI's decision picks the branch
+6. **Google Sheets – Append row** (runs in parallel with step 4): writes one row per lead
    - The AI fields come from the previous node: `{{ $json.output.status }}`
    - The lead data comes from an earlier node: `{{ $('New Lead').item.json.company }}`
    - Timestamp: `{{ $now.toFormat('dd.MM.yyyy HH:mm') }}`
@@ -70,6 +74,9 @@ I moved the role and rules into a **system message**, added two examples (Siemen
 - **Structured output** with an output parser, so later nodes can use single fields
 - **Google OAuth2** for a self-hosted n8n: Google Cloud project, APIs, consent screen, client ID/secret, rotating a leaked secret
 - One output can feed **several nodes in parallel**; `$('Node name')` reads data from an earlier node
+- **Triggers from outside** (form) instead of manual runs; test vs. production URL; publishing a workflow
+- **Data normalization:** map external field names to the internal ones in one node
+- **Garbage in, garbage out:** when the values were saved as *Fixed* text instead of *Expression*, the AI received `{{ $json.Company }}` literally and still answered confidently with "Hot Lead". Validate the input before the AI sees it
 - **Debugging:**
   - an accidental loop
   - an empty `If` condition
@@ -91,4 +98,7 @@ I moved the role and rules into a **system message**, added two examples (Siemen
 - [x] Let the AI decision choose the branch
 - [x] Improve the prompt so the AI reliably mentions large enterprises (system message, examples)
 - [x] Save the results to Google Sheets, as a simple CRM
-- [ ] Read leads from a real form or email instead of test data
+- [x] Read leads from a real form instead of test data
+- [ ] Mark the form fields as required and validate the budget (> 0)
+- [ ] Error workflow: notify me when a run fails
+- [ ] Host n8n on a server so the form is reachable from the internet

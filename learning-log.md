@@ -4,6 +4,15 @@ What I learn each day on my way to working in AI automation. Newest entries are 
 
 ---
 
+## 2026-12-21
+- **Lead Checker v4:** leads now come from an **n8n Form Trigger** (Name, Company, Budget) instead of test data
+- Learned the difference between the **test URL** (`/form-test/`, only while the editor is listening) and the **production URL** (`/form/`, always on after **Publish**). Published the workflow with a version name and description, like a commit
+- **Data normalization:** the `New Lead` node maps the form fields (`Name`) to internal names (`name`), so the AI prompt and the Sheets mapping didn't need to change
+- Bug: the values were saved as *Fixed* text, so `{{ $json.Name }}` went literally into the sheet, and the AI still answered confidently ("garbage in, garbage out"). Fix: drag the fields from INPUT, which creates real expressions (green, with `=`)
+- Saw n8n's Production Checklist: error notifications, time saved (ROI), MCP. These are topics for later modules
+- Omarchy tip: `Super + T` toggles a window between floating and tiling
+- **Next:** required form fields / input validation, then the rest of Module 1 (AI tools, GDPR / EU AI Act)
+
 ## 2026-12-17
 - Connected GitHub to Claude, so the project can be committed and pushed straight from my AI assistant
 - Learned how the GitHub contribution graph works and why recruiters look at it: steady commits show I am actively learning
