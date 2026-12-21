@@ -5,6 +5,13 @@ What I learn each day on my way to working in AI automation. Newest entries are 
 ---
 
 ## 2026-12-21
+- **Module 2 started:** new project repo [ai-sales-faq-agent](https://github.com/sianor23/ai-sales-faq-agent), one repo per project
+- **Workflow vs. agent:** in a workflow I fix every step; an agent gets a goal and tools and decides itself what to use and when
+- Built a chat agent (`Chat Trigger` → `AI Agent` + Gemini). Without memory it forgot my name one message later. With `Simple Memory` it remembered. An LLM is stateless; memory means sending the previous messages again each time (more tokens, more cost)
+- System message gave it an identity ("Brewy", BerlinBrew Office Coffee) and honesty rules. Without data it still made up small justifications (hallucination)
+- **RAG:** wrote a fictional sales handbook. HTTP Request reads it from GitHub (my first API call) → Default Data Loader (4 chunks) → Embeddings (gemini-embedding-001) → Simple Vector Store. A second vector store in "retrieve as tool" mode is the agent's search tool. Same memory key and same embedding model on both sides
+- **Embeddings** = meaning turned into ~768 numbers on a "map of meaning", so similar questions (even in other languages) end up near the right chunk
+- Evaluation: 5/5 on the facts (prices, recommending BrewPro for 30 people, no 20% discount, no Hamburg delivery, no price for the non-existent "BrewUltra")
 - **Lead Checker v4:** leads now come from an **n8n Form Trigger** (Name, Company, Budget) instead of test data
 - Learned the difference between the **test URL** (`/form-test/`, only while the editor is listening) and the **production URL** (`/form/`, always on after **Publish**). Published the workflow with a version name and description, like a commit
 - **Data normalization:** the `New Lead` node maps the form fields (`Name`) to internal names (`name`), so the AI prompt and the Sheets mapping didn't need to change
