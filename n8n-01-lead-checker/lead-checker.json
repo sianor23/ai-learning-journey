@@ -289,18 +289,21 @@
     {
       "parameters": {
         "formTitle": "Contact our Sales Team",
-        "formDescription": "Tell us about your project",
+        "formDescription": "Tell us about your project. We use your data only to contact you about your request. Your details are analyzed with AI (Google Gemini) to prioritize requests and are stored securely.",
         "formFields": {
           "values": [
             {
-              "fieldLabel": "Name"
+              "fieldLabel": "Name",
+              "requiredField": true
             },
             {
-              "fieldLabel": "Company"
+              "fieldLabel": "Company",
+              "requiredField": true
             },
             {
               "fieldLabel": "Budget",
-              "fieldType": "number"
+              "fieldType": "number",
+              "requiredField": true
             }
           ]
         },
