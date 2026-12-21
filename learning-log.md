@@ -23,7 +23,10 @@ What I learn each day on my way to working in AI automation. Newest entries are 
   - AI literacy (Art. 4)
   - the Digital Omnibus (July 2026) moved the high-risk deadlines to Dec 2027 / Aug 2028
 - Added a **Compliance & data protection** section to the Lead Checker README
-- **Next:** AI tools landscape and finding automation opportunities, then Module 2 (AI Agent + RAG)
+- **AI tools landscape:** choose by ecosystem (Microsoft 365 → Copilot, Google Workspace → Gemini), task complexity, cost per run, and data privacy. There is no "best" tool, only the best fit
+- **Finding automation opportunities:** is it repetitive? does it follow clear rules? how much time does it take (minutes × runs per day → hours per month = ROI)? how bad is a mistake (more risk → more human oversight)? Start small and grow version by version
+- ✅ **Module 1 (AI orientation & first automations) complete**
+- **Next:** Module 2: AI agents, memory, tools, RAG
 
 ## 2026-12-17
 - Connected GitHub to Claude, so the project can be committed and pushed straight from my AI assistant
