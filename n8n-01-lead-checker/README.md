@@ -15,7 +15,8 @@ My first AI workflow in [n8n](https://n8n.io). An AI sales assistant qualifies e
 | v1 | Fixed rule: `If budget > 1000` |
 | v2 | Google Gemini + structured output; system message + few-shot examples; the AI decision picks the branch |
 | v3 | Every lead is saved to Google Sheets (Date, Name, Company, Budget, Status, Reason, Next step) |
-| **v4** | **n8n Form Trigger** replaces test data; workflow **published**, so the production form URL runs it with no manual step |
+| v4 | **n8n Form Trigger** replaces test data; workflow **published**, so the production form URL runs it with no manual step |
+| **v4.1** | Required form fields + privacy note in the form (GDPR transparency) |
 
 ## The CRM sheet (v3)
 Every run adds one row, written by the workflow:
@@ -67,6 +68,26 @@ I moved the role and rules into a **system message**, added two examples (Siemen
 
 **3 / 3 correct.** One side effect: for cases close to an example, the AI copied the example's reason word for word. More varied examples would make the answers less repetitive.
 
+## Compliance & data protection (learning notes)
+This is a learning project with test data, not legal advice. These are the points I check before running a lead workflow like this with real people's data.
+
+**Input validation**
+- All form fields (Name, Company, Budget) are **required**, and Budget is a **number**. This stops empty or broken leads before they reach the AI ("garbage in, garbage out").
+
+**GDPR (DSGVO)**
+| Principle | How this workflow handles it |
+|---|---|
+| Purpose limitation and transparency | The form says the data is used only to answer the request, and that it is analyzed with AI (Google Gemini) |
+| Data minimisation | The form asks only for name, company and budget. No email, address or other personal details |
+| Storage limitation | *To do:* delete old leads after a fixed period |
+| Integrity and confidentiality | Google 2-step verification; OAuth2 credentials stored only in n8n; the client secret was rotated after it showed up in a screenshot; no keys or sheet IDs in this repo |
+| Automated decisions (Art. 22) | The AI only **prioritizes** leads for the sales team and makes no legally significant decision. A human makes the final call (human-in-the-loop) |
+
+**EU AI Act**
+- Risk level: **minimal risk**. This is internal lead prioritization, not one of the high-risk uses such as hiring, credit or education.
+- If a customer-facing chatbot is added later, the **transparency** duty (Art. 50) applies: users must be told they are talking to an AI.
+- **AI literacy** (Art. 4): the people who use the tool should understand its limits. My evaluation showed the AI can sound confident even when the input is wrong.
+
 ## What I learned
 - n8n basics: workflows, triggers, nodes, items, `Edit Fields`, `If`, expressions, credentials
 - Self-hosting n8n with Docker
@@ -99,6 +120,8 @@ I moved the role and rules into a **system message**, added two examples (Siemen
 - [x] Improve the prompt so the AI reliably mentions large enterprises (system message, examples)
 - [x] Save the results to Google Sheets, as a simple CRM
 - [x] Read leads from a real form instead of test data
-- [ ] Mark the form fields as required and validate the budget (> 0)
+- [x] Mark the form fields as required
+- [ ] Validate that the budget is > 0 (If node before the AI)
+- [ ] Delete leads after a fixed period (storage limitation)
 - [ ] Error workflow: notify me when a run fails
 - [ ] Host n8n on a server so the form is reachable from the internet

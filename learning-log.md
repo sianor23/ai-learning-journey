@@ -11,7 +11,19 @@ What I learn each day on my way to working in AI automation. Newest entries are 
 - Bug: the values were saved as *Fixed* text, so `{{ $json.Name }}` went literally into the sheet, and the AI still answered confidently ("garbage in, garbage out"). Fix: drag the fields from INPUT, which creates real expressions (green, with `=`)
 - Saw n8n's Production Checklist: error notifications, time saved (ROI), MCP. These are topics for later modules
 - Omarchy tip: `Super + T` toggles a window between floating and tiling
-- **Next:** required form fields / input validation, then the rest of Module 1 (AI tools, GDPR / EU AI Act)
+- **v4.1:** marked all form fields **required** (input validation) and added a privacy note to the form (purpose, AI processing by Google Gemini, secure storage)
+- Learned the basics of **GDPR**:
+  - personal data
+  - purpose limitation, data minimisation, storage limitation, security, accountability
+  - telling people when their data goes to a third party (the AI provider)
+  - Art. 22, automated decisions → keep a human in the loop
+- Learned the basics of the **EU AI Act**:
+  - 4 risk levels (Lead Checker is minimal risk)
+  - transparency duty for chatbots (Art. 50, in force since Aug 2026)
+  - AI literacy (Art. 4)
+  - the Digital Omnibus (July 2026) moved the high-risk deadlines to Dec 2027 / Aug 2028
+- Added a **Compliance & data protection** section to the Lead Checker README
+- **Next:** AI tools landscape and finding automation opportunities, then Module 2 (AI Agent + RAG)
 
 ## 2026-12-17
 - Connected GitHub to Claude, so the project can be committed and pushed straight from my AI assistant
