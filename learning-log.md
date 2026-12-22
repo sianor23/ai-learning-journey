@@ -4,6 +4,12 @@ What I learn each day on my way to working in AI automation. Newest entries are 
 
 ---
 
+## 2026-12-22
+- **Sales FAQ Agent 2.5: human handoff.** Gave the agent a second tool, `Handoff to human` (Google Sheets → Append row). The AI fills the columns itself with *Defined by agent* (`$fromAI`); n8n fills the date
+- Test: price question → handbook search; "150 employees, special offer" → the agent asked for name, company and email; then it called the handoff tool and promised a callback in business hours. An agent that picks between **two tools** on its own
+- Hit three API errors in one morning: **429** (free-tier quota, 20/day; an agent uses 2–3 calls per message), **404** (model retired for new users), **400** (new model not compatible with n8n tool calling)
+- **Lesson:** models change fast. Read the full error message, and test a new model with tools before switching
+
 ## 2026-12-21
 - **Module 2 started:** new project repo [ai-sales-faq-agent](https://github.com/sianor23/ai-sales-faq-agent), one repo per project
 - **Workflow vs. agent:** in a workflow I fix every step; an agent gets a goal and tools and decides itself what to use and when
