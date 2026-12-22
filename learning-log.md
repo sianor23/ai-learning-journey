@@ -13,7 +13,7 @@ What I learn each day on my way to working in AI automation. Newest entries are 
 - Turned on **Retry On Fail**. Lesson: retries help with 503 (server busy) but waste quota on 429
 
 ## 2026-12-21
-- **Module 2 started:** new project repo [ai-sales-faq-agent](https://github.com/sianor23/ai-sales-faq-agent), one repo per project
+- **Module 2 started:** new project repo [ai-sales-faq-agent](https://github.com/sfaghfourian/ai-sales-faq-agent), one repo per project
 - **Workflow vs. agent:** in a workflow I fix every step; an agent gets a goal and tools and decides itself what to use and when
 - Built a chat agent (`Chat Trigger` → `AI Agent` + Gemini). Without memory it forgot my name one message later. With `Simple Memory` it remembered. An LLM is stateless; memory means sending the previous messages again each time (more tokens, more cost)
 - System message gave it an identity ("Brewy", BerlinBrew Office Coffee) and honesty rules. Without data it still made up small justifications (hallucination)
